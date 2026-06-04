@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@import "swiper/css";
+@import "swiper/css/pagination";
+@import "swiper/css/navigation";
+
+@theme {
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+  
+  --color-primary: #3d493a;
+  --color-accent: #c5a367;
+  --color-dark: #1a1f19;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  html, body {
+    overflow-x: hidden;
+    overflow-y: auto; 
+    position: relative;
+    min-height: auto;
+    width: 100%;
+    background-color: #1a1f19;
+  }
+  body {
+    @apply antialiased overflow-x-hidden;
+  }
+}
+
+/* Custom Styles */
+.arrow-right {
+  transform: rotate(-45deg) translateX(0);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.group:hover .arrow-right {
+  transform: rotate(0deg) translateX(6px);
+}
+
+.swiper-slide-active img {
+  animation: backgroundZoom 12s ease-in-out infinite alternate;
+}
+
+@keyframes backgroundZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.15); }
+}
+
+/* Swiper custom pagination for Theme 2 */
+.swiper-pagination-bullet {
+  background: #d1d5db !important;
+  opacity: 1 !important;
+}
+
+.swiper-pagination-bullet-active {
+  background: #c5a367 !important;
+  width: 24px !important;
+  border-radius: 4px !important;
+}
+
+.ritualSwiper {
+  padding-bottom: 50px !important;
+}
+
